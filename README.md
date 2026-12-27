@@ -1,4 +1,5 @@
 # DevTogether
+<<<<<<< HEAD
 
 A Django website for the DevTogether development team, featuring member profiles, a project portfolio, and a support ticket system with live chat.
 
@@ -71,3 +72,6 @@ media/         Uploaded files
 - Restrict `ALLOWED_HOSTS` to your domain.
 - `InMemoryChannelLayer` only works with a single process. Use Redis (`channels_redis`) for multiple processes.
 - Serve `media` files through your web server.
+=======
+A collaborative developer portfolio platform built with Django.
+>>>>>>> 2587444f9f10b32253091b233e29bd0cb06f728b

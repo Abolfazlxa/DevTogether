@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ project.title }} | DevTogether</title>
+<meta name="description" content="{{ project.description|striptags|truncatechars:160|default:'پروژه‌ای از تیم DevTogether' }}">
+<meta name="theme-color" content="#0A0B0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0A;--surface:#141614;--raised:#1A1D1A;--line:#232623;--text:#E8EAE8;--muted:#8A908A;--accent:#4E7C5B;--accent-h:#5C9169;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+::selection{background:rgba(78,124,91,.45);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-h);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1040px,92%);margin-inline:auto}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:500;font-size:.9rem;transition:color .15s,border-color .15s,background .15s}
+.btn:hover{border-color:rgba(78,124,91,.6);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--accent-h);border-color:var(--accent-h);color:#fff}
+.btn.sm{height:36px;padding:0 16px;font-size:.8rem}
+
+header{border-bottom:1px solid var(--line);background:rgba(10,11,10,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;direction:ltr}
+.logo i{width:30px;height:30px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700}
+.logo b span{color:var(--accent)}
+
+main{padding:56px 0 80px}
+.back{display:inline-block;color:var(--muted);font-size:.88rem;margin-bottom:24px;transition:color .15s}
+.back:hover{color:var(--accent)}
+
+.hero-img{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;font-size:5rem;background:var(--raised);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 44px -14px rgba(78,124,91,.35)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.title{margin:32px 0 28px}
+.title h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;line-height:1.4}
+.title .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+.layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+
+.desc{padding:32px}
+.desc h2{font-size:1.05rem;font-weight:700;margin-bottom:12px}
+.rich{color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
+.rich>*+*{margin-top:14px}
+.rich h2,.rich h3,.rich h4{color:var(--text);line-height:1.6;margin-top:24px}
+.rich h2{font-size:1.15rem}.rich h3{font-size:1.05rem}.rich h4{font-size:.98rem}
+.rich strong,.rich b{color:var(--text)}
+.rich a{color:var(--accent);border-bottom:1px solid rgba(78,124,91,.4)}
+.rich a:hover{color:var(--accent-h)}
+.rich ul,.rich ol{padding-inline-start:22px}
+.rich li+li{margin-top:4px}
+.rich img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.rich blockquote{border-inline-start:3px solid var(--accent);padding:4px 16px;color:var(--text);background:var(--raised);border-radius:6px}
+.rich code{direction:ltr;unicode-bidi:embed;font-family:Consolas,Menlo,monospace;font-size:.85em;background:var(--raised);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.rich pre{direction:ltr;text-align:left;font-family:Consolas,Menlo,monospace;font-size:.85rem;background:#101210;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+.rich pre code{background:none;border:0;padding:0}
+.rich table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+.rich th,.rich td{border:1px solid var(--line);padding:8px 12px;text-align:start}
+.empty{color:var(--muted);font-size:.92rem}
+
+aside{display:grid;gap:18px;position:sticky;top:20px}
+.card{padding:22px}
+.card h3{font-size:.95rem;font-weight:700;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:1px 14px;border-radius:99px;font-size:.8rem;background:var(--raised);border:1px solid var(--line);color:var(--muted);direction:ltr}
+.meta{list-style:none;display:grid;gap:10px}
+.meta li{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.meta li:last-child{border-bottom:0;padding-bottom:0}
+.meta b{color:var(--text);font-weight:500}
+.acts{display:grid;gap:10px}
+.acts .btn{width:100%}
+
+/* توسعه‌دهندگان */
+.devs{list-style:none;display:grid;gap:14px}
+.dev{display:flex;align-items:center;gap:12px}
+.dev .av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--raised);border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:.95rem}
+.dev .av img{width:100%;height:100%;object-fit:cover;display:block}
+.dev .info{display:grid;line-height:1.5;min-width:0;flex:1}
+.dev .info b{font-size:.9rem;font-weight:600}
+.dev .info small{color:var(--muted);font-size:.78rem}
+.dev .lnk{flex:none;min-width:30px;height:30px;padding:0 6px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.7rem;font-weight:700;direction:ltr;transition:color .15s,border-color .15s}
+.dev .lnk:hover{color:var(--accent);border-color:rgba(78,124,91,.6)}
+
+.others{margin-top:56px}
+.others h2{font-size:1.1rem;margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mini{display:flex;flex-direction:column;overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s}
+.mini:hover{border-color:rgba(78,124,91,.55);transform:translateY(-2px);box-shadow:0 12px 32px -14px rgba(78,124,91,.28)}
+.mini .img{position:relative;aspect-ratio:16/10;display:grid;place-items:center;font-size:2.4rem;background:var(--raised);overflow:hidden;filter:grayscale(1) opacity(.7);transition:filter .2s}
+.mini:hover .img{filter:none}
+.mini .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mini .t{padding:14px 16px;font-size:.92rem;font-weight:600;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static}.list{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+main{padding:36px 0 60px}
+.desc{padding:22px}
+.list{grid-template-columns:1fr}
+.hero-img{font-size:3.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="{% url 'home' %}" class="logo" aria-label="DevTogether"><i>&lt;/&gt;</i><b>Dev<span>Together</span></b></a>
+    <a href="{% url 'home' %}#portfolio" class="btn sm">نمونه‌کارها</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a href="{% url 'home' %}#portfolio" class="back">بازگشت به نمونه‌کارها</a>
+
+    <div class="hero-img">
+      {% if project.image %}
+        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+      {% else %}
+        📁
+      {% endif %}
+    </div>
+
+    <div class="title">
+      <h1>{{ project.title }}</h1>
+    </div>
+
+    <div class="layout">
+      <article class="desc glass">
+        <h2>درباره پروژه</h2>
+        {% if project.description %}
+          {# توضیحات ممکن است متن غنی (HTML) باشد؛ اگر از ادیتور مطمئن نیستید به‌جای |safe از |striptags|linebreaks استفاده کنید #}
+          <div class="rich">{{ project.description|safe }}</div>
+        {% else %}
+          <p class="empty">هنوز توضیحی برای این پروژه ثبت نشده.</p>
+        {% endif %}
+      </article>
+
+      <aside>
+        <div class="card glass">
+          <h3>تکنولوژی‌ها</h3>
+          {% with techs=project.tech.all %}
+            {% if techs %}
+              <div class="tags">
+                {% for t in techs %}<span>{{ t.name }}</span>{% endfor %}
+              </div>
+            {% else %}
+              <p class="empty">ثبت نشده.</p>
+            {% endif %}
+          {% endwith %}
+        </div>
+
+        {% with devs=project.developer.all %}
+          {% if devs %}
+          <div class="card glass">
+            <h3>توسعه‌دهندگان</h3>
+            <ul class="devs">
+              {% for d in devs %}
+              <li class="dev">
+                <span class="av">
+                  {% if d.avatar %}
+                    <img src="{{ d.avatar.url }}" alt="{{ d.developer_name_fa }}" loading="lazy">
+                  {% else %}
+                    {{ d.developer_name_fa|slice:":1" }}
+                  {% endif %}
+                </span>
+                <span class="info">
+                  <b>{{ d.developer_name_fa }}</b>
+                  {% if d.title %}<small>{{ d.title }}</small>{% endif %}
+                </span>
+                {% if d.github %}
+                  <a class="lnk" href="{% if d.github|slice:':4' == 'http' %}{{ d.github }}{% else %}https://github.com/{{ d.github }}{% endif %}"  rel="noopener noreferrer" aria-label="گیت‌هاب {{ d.developer_name_fa }}">GH</a>
+                {% endif %}
+                {% if d.telegram %}
+                  <a class="lnk" href="https://t.me/{{ d.telegram|cut:'@' }}"  rel="noopener noreferrer" aria-label="تلگرام {{ d.developer_name_fa }}">TG</a>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        {% endwith %}
+
+        {% if project.created_at %}
+        <div class="card glass">
+          <h3>اطلاعات</h3>
+          <ul class="meta">
+            <li><span>تاریخ ثبت</span><b>{{ project.created_at|slice:":10" }}</b></li>
+          </ul>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+
+    {% if others %}
+    <section class="others">
+      <h2>پروژه‌های دیگر</h2>
+      <div class="list">
+        {% for o in others %}
+        <a class="mini glass" href="{{ o.get_absolute_url }}">
+          <div class="img">
+            {% if o.image %}
+              <img src="{{ o.image.url }}" alt="{{ o.title }}" loading="lazy">
+            {% else %}
+              {{ o.icon|default:"📁" }}
+            {% endif %}
+          </div>
+          <div class="t">{{ o.title }}</div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">تمامی حقوق برای DevTogether محفوظ است. © ۲۰۲۶</div>
+</footer>
+
+</body>
+</html>
